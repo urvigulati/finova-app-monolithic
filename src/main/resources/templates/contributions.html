@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Your Contributions - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="contributions-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <span>Voya Retirement</span>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/logout}" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/tools}">Planning Tools</a></li>
+            <li><a th:href="@{/contributions}" class="active">Contributions</a></li>
+            <li><a th:href="@{/income-sources}">Income Sources</a></li>
+            <li><a th:href="@{/profile}">Profile</a></li>
+            <li><a th:href="@{/contact-support}">Contact & Support</a></li>
+            <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Manage Your Contributions</h1>
+        </div>
+
+        <div class="contributions-layout">
+            <!-- Current Contributions Section -->
+            <div class="current-contributions">
+                <h2>Current Contributions</h2>
+                
+                <div class="contribution-list">
+                    <div th:each="contribution : ${contributions}" class="contribution-item">
+                        <div class="contribution-type">
+                            <h4 th:text="${contribution.displayType}">Pre-Tax Contribution</h4>
+                            <div class="contribution-details">
+                                <span class="percentage" th:text="${contribution.formattedPercentage}">8% of salary</span>
+                                <span class="amount" th:text="${contribution.formattedMonthlyAmount}">($520/month)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contribution-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total Monthly Contribution</span>
+                        <span class="summary-value" th:text="${totalMonthly}">$650</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Annual Contribution (Projected)</span>
+                        <span class="summary-value" th:text="${totalAnnual}">$7,800</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Employer Match</span>
+                        <span class="summary-value">5% ($325/month)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adjust Contributions Section -->
+            <div class="adjust-contributions">
+                <h2>Adjust Contributions</h2>
+
+                <form th:action="@{/contributions/update}" method="post" class="contribution-form">
+                    <div class="form-group">
+                        <label for="preTaxPercentage" class="form-label">Pre-Tax Contribution (%)</label>
+                        <input type="number" 
+                               id="preTaxPercentage" 
+                               name="preTaxPercentage" 
+                               class="form-input" 
+                               value="8" 
+                               min="0" 
+                               max="100" 
+                               step="0.1" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rothPercentage" class="form-label">Roth Contribution (%)</label>
+                        <input type="number" 
+                               id="rothPercentage" 
+                               name="rothPercentage" 
+                               class="form-input" 
+                               value="2" 
+                               min="0" 
+                               max="100" 
+                               step="0.1" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="effectiveDate" class="form-label">Effective Date</label>
+                        <input type="date" 
+                               id="effectiveDate" 
+                               name="effectiveDate" 
+                               class="form-input" 
+                               required />
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Update Contributions</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                    </div>
+                </form>
+
+                <!-- Important Notes -->
+                <div class="contribution-notes">
+                    <h3>Important Information</h3>
+                    <ul>
+                        <li>Changes will take effect on the next payroll period after the effective date</li>
+                        <li>Annual contribution limits for 2025: $23,000 (catch-up: $30,500 if 50+)</li>
+                        <li>Your employer matches 5% of your contributions</li>
+                        <li>Consider consulting with a financial advisor for personalized advice</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${param.updated}" class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span>Your contribution changes have been submitted successfully!</span>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Voya Financial. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Security</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        function resetForm() {
+            document.getElementById('preTaxPercentage').value = '8';
+            document.getElementById('rothPercentage').value = '2';
+            document.getElementById('effectiveDate').value = '';
+        }
+
+        // Set default effective date to next month
+        document.addEventListener('DOMContentLoaded', function() {
+            const effectiveDate = document.getElementById('effectiveDate');
+            const nextMonth = new Date();
+            nextMonth.setMonth(nextMonth.getMonth() + 1);
+            nextMonth.setDate(1);
+            effectiveDate.value = nextMonth.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>

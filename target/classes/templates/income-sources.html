@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Retirement Income Sources - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="income-sources-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <span>Voya Retirement</span>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/logout}" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/tools}">Planning Tools</a></li>
+            <li><a th:href="@{/contributions}">Contributions</a></li>
+            <li><a th:href="@{/income-sources}" class="active">Income Sources</a></li>
+            <li><a th:href="@{/profile}">Profile</a></li>
+            <li><a th:href="@{/contact-support}">Contact & Support</a></li>
+            <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Other Retirement Income Sources</h1>
+        </div>
+
+        <div class="income-sources-layout">
+            <!-- Current Income Sources Section -->
+            <div class="current-sources">
+                <h2>Current Income Sources</h2>
+                
+                <div class="sources-list">
+                    <div th:each="source : ${incomeSources}" class="source-item">
+                        <div class="source-header">
+                            <div class="source-type">
+                                <h4 th:text="${source.fullDisplayName}">401(k) - Voya</h4>
+                                <span class="source-balance" th:text="${source.formattedBalance}">$106,965.67</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-source-btn">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-plus"></i>
+                        Add Income Source
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projected Monthly Income Section -->
+            <div class="projected-income">
+                <h2>Projected Monthly Income</h2>
+                
+                <div class="income-breakdown">
+                    <div th:each="source : ${incomeSources}" class="income-item">
+                        <div class="income-source">
+                            <span class="source-name" th:text="${source.displayType}">401(k) Withdrawals</span>
+                            <span class="income-amount" th:text="${source.formattedMonthlyIncome}">$2,980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="income-total">
+                    <div class="total-highlight">
+                        <div class="total-label">Total Monthly Income</div>
+                        <div class="total-amount" th:text="${totalProjectedIncome}">$6,115</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Income Sources Information -->
+        <div class="income-info">
+            <h2>Understanding Your Retirement Income</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>401(k) Withdrawals</h3>
+                        <p>Regular withdrawals from your employer-sponsored retirement account. Consider the 4% rule for sustainable withdrawal rates.</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>IRA Withdrawals</h3>
+                        <p>Distributions from Individual Retirement Accounts. Traditional IRAs are taxed as ordinary income, while Roth IRAs offer tax-free withdrawals.</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Pension Benefits</h3>
+                        <p>Monthly payments from employer pension plans. These provide guaranteed income for life and are an important part of retirement security.</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Social Security</h3>
+                        <p>Government benefits based on your work history. Delaying benefits past full retirement age can increase your monthly payments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Planning Tips -->
+        <div class="planning-tips">
+            <h2>Retirement Income Planning Tips</h2>
+            <div class="tips-list">
+                <div class="tip-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <div class="tip-content">
+                        <h4>Diversify Your Income Sources</h4>
+                        <p>Don't rely on just one source of retirement income. A mix of 401(k), IRA, pension, and Social Security provides better security.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="tip-content">
+                        <h4>Plan Your Withdrawal Strategy</h4>
+                        <p>Consider the tax implications of different withdrawal strategies. It may be beneficial to withdraw from taxable accounts first.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="tip-content">
+                        <h4>Account for Inflation</h4>
+                        <p>Your retirement income needs will likely increase over time due to inflation. Plan for 2-3% annual increases in expenses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Voya Financial. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Security</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

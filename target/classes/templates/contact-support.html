@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us & Support - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <span>Voya Retirement</span>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/logout}" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/tools}">Planning Tools</a></li>
+            <li><a th:href="@{/contributions}">Contributions</a></li>
+            <li><a th:href="@{/income-sources}">Income Sources</a></li>
+            <li><a th:href="@{/profile}">Profile</a></li>
+            <li><a th:href="@{/contact-support}" class="active">Contact & Support</a></li>
+            <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Contact Us & Support</h1>
+            <div class="header-underline"></div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="contact-hero">
+            <h2>We're Here to Help</h2>
+            <p>Get in touch with our team for personalized support</p>
+        </div>
+
+        <!-- Contact Options -->
+        <div class="contact-options">
+            <!-- Call Us Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="#e91e63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#e91e63" fill-opacity="0.1"/>
+                    </svg>
+                </div>
+                <h3>Call Us</h3>
+                <p class="contact-details" th:text="${operatingHours}">Monday - Friday<br>8am - 8pm ET</p>
+                <div class="contact-primary" th:text="${phoneNumber}">1-800-VOYA-123</div>
+                <button class="contact-action-btn call-btn">Call Now</button>
+            </div>
+
+            <!-- Email Us Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#9c27b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#9c27b0" fill-opacity="0.1"/>
+                        <polyline points="22,6 12,13 2,6" stroke="#9c27b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Email Us</h3>
+                <p class="contact-details">We'll respond within<br>1 business day</p>
+                <div class="contact-primary" th:text="${supportEmail}">support@voya.com</div>
+                <button class="contact-action-btn email-btn">Send Email</button>
+            </div>
+
+            <!-- Live Chat Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#00bcd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00bcd4" fill-opacity="0.1"/>
+                    </svg>
+                </div>
+                <h3>Live Chat</h3>
+                <p class="contact-details">Available now<br>Instant support</p>
+                <div class="contact-status">
+                    <span class="status-indicator online"></span>
+                    <span th:text="${chatStatus}">Online</span>
+                </div>
+                <button class="contact-action-btn chat-btn">Start Chat</button>
+            </div>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="additional-resources">
+            <h2>Additional Resources</h2>
+            <div class="resource-cards">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="#ff9800" stroke-width="2" fill="#ff9800" fill-opacity="0.1"/>
+                            <path d="M9,9h0a3,3 0,0,1 6,0c0,2-3,3-3,3" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 17h.01" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Help Center & FAQs</h3>
+                        <p>Find answers to common questions</p>
+                        <button class="resource-btn">View FAQs</button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#2196f3" fill-opacity="0.1"/>
+                            <circle cx="12" cy="7" r="4" stroke="#2196f3" stroke-width="2" fill="#2196f3" fill-opacity="0.1"/>
+                        </svg>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Financial Advisor Directory</h3>
+                        <p>Connect with certified financial advisors</p>
+                        <button class="resource-btn">Find Advisor</button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#4caf50" fill-opacity="0.1"/>
+                            <polyline points="14,2 14,8 20,8" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="10,9 9,9 8,9" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="resource-content">
+                        <h3>Educational Resources</h3>
+                        <p>Guides and articles on retirement planning</p>
+                        <button class="resource-btn">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Voya Financial. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Security</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Add click handlers for contact buttons
+        document.querySelector('.call-btn').addEventListener('click', function() {
+            window.open('tel:18008692123', '_blank');
+        });
+
+        document.querySelector('.email-btn').addEventListener('click', function() {
+            window.open('mailto:support@voya.com?subject=Retirement Planning Support', '_blank');
+        });
+
+        document.querySelector('.chat-btn').addEventListener('click', function() {
+            // In a real application, this would open a chat widget
+            alert('Live chat would open here in a real application');
+        });
+    </script>
+</body>
+</html>

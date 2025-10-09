@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Calculator - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="calculator-page">
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-circle voya-icon"></i>
+                <span class="nav-title">Voya Retirement</span>
+            </div>
+            <div class="nav-actions">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/tools" class="nav-link">Planning Tools</a>
+                <a href="/logout" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Retirement Calculator</h1>
+        </div>
+
+        <!-- Purple Header Banner -->
+        <div class="calculator-banner">
+            <h2>Plan Your Perfect Retirement</h2>
+            <p>Run different scenarios to see how changes to your plan affect your retirement readiness</p>
+        </div>
+
+        <!-- Calculator Layout -->
+        <div class="calculator-layout">
+            <!-- Current Scenario -->
+            <div class="scenario-section">
+                <h3>Current Scenario</h3>
+                
+                <form class="calculator-form">
+                    <div class="form-group">
+                        <label for="currentAge" class="form-label">Current Age</label>
+                        <input type="number" 
+                               id="currentAge" 
+                               name="currentAge" 
+                               class="form-input" 
+                               th:value="${currentAge}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="retirementAge" class="form-label">Retirement Age</label>
+                        <input type="number" 
+                               id="retirementAge" 
+                               name="retirementAge" 
+                               class="form-input" 
+                               th:value="${retirementAge}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentSavings" class="form-label">Current Savings</label>
+                        <input type="number" 
+                               id="currentSavings" 
+                               name="currentSavings" 
+                               class="form-input" 
+                               th:value="${currentSavings}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthlyContribution" class="form-label">Monthly Contribution</label>
+                        <input type="number" 
+                               id="monthlyContribution" 
+                               name="monthlyContribution" 
+                               class="form-input" 
+                               th:value="${monthlyContribution}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employerMatch" class="form-label">Employer Match</label>
+                        <input type="number" 
+                               id="employerMatch" 
+                               name="employerMatch" 
+                               class="form-input" 
+                               th:value="${employerMatch}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedReturn" class="form-label">Expected Return (%)</label>
+                        <input type="number" 
+                               id="expectedReturn" 
+                               name="expectedReturn" 
+                               class="form-input" 
+                               th:value="${expectedReturn}" 
+                               step="0.1" />
+                    </div>
+                </form>
+            </div>
+
+            <!-- What-If Scenarios -->
+            <div class="scenarios-section">
+                <h3>What-If Scenarios</h3>
+                
+                <!-- Scenario A: Increase Contributions -->
+                <div class="scenario-card scenario-a">
+                    <h4>Scenario A: Increase Contributions by 2%</h4>
+                    <div class="scenario-details">
+                        <div class="scenario-metric">
+                            <span class="metric-label">New Monthly</span>
+                            <span class="metric-value" th:text="${scenarioA_contribution}">$780</span>
+                        </div>
+                        <div class="scenario-metric">
+                            <span class="metric-label">At Retirement</span>
+                            <span class="metric-value" th:text="${scenarioA_balance}">$2,015,230</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary scenario-btn">Apply This Scenario</button>
+                </div>
+
+                <!-- Scenario B: Retire 2 Years Earlier -->
+                <div class="scenario-card scenario-b">
+                    <h4>Scenario B: Retire 2 Years Earlier</h4>
+                    <div class="scenario-details">
+                        <div class="scenario-metric">
+                            <span class="metric-label">Retirement Age</span>
+                            <span class="metric-value" th:text="${scenarioB_age}">63</span>
+                        </div>
+                        <div class="scenario-metric">
+                            <span class="metric-label">At Retirement</span>
+                            <span class="metric-value" th:text="${scenarioB_balance}">$1,420,450</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary scenario-btn">Apply This Scenario</button>
+                </div>
+
+                <!-- Scenario C: Work 2 Years Longer -->
+                <div class="scenario-card scenario-c">
+                    <h4>Scenario C: Work 2 Years Longer</h4>
+                    <div class="scenario-details">
+                        <div class="scenario-metric">
+                            <span class="metric-label">Retirement Age</span>
+                            <span class="metric-value" th:text="${scenarioC_age}">67</span>
+                        </div>
+                        <div class="scenario-metric">
+                            <span class="metric-label">At Retirement</span>
+                            <span class="metric-value" th:text="${scenarioC_balance}">$2,145,890</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary scenario-btn">Apply This Scenario</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Projection Summary -->
+        <div class="projection-section">
+            <h2>Current Projection</h2>
+            
+            <div class="projection-metrics">
+                <div class="projection-item">
+                    <div class="projection-label">Years to Retirement</div>
+                    <div class="projection-value" th:text="${yearsToRetirement}">23</div>
+                </div>
+                
+                <div class="projection-item">
+                    <div class="projection-label">Projected Balance</div>
+                    <div class="projection-value" th:text="${projectedBalance}">$1.85M</div>
+                </div>
+                
+                <div class="projection-item">
+                    <div class="projection-label">Monthly Income</div>
+                    <div class="projection-value" th:text="${monthlyIncome}">$6,965</div>
+                </div>
+                
+                <div class="projection-item status-item">
+                    <div class="projection-label">Status</div>
+                    <div class="projection-value status-success">
+                        <i class="fas fa-check"></i>
+                        <span th:text="${status}">On Track</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="calculator-actions">
+            <button class="btn btn-primary save-scenario-btn">Save & Apply Scenario</button>
+            <button class="btn btn-outline create-custom-btn">Create Custom Scenario</button>
+        </div>
+
+        <!-- Calculator Tips -->
+        <div class="calculator-tips">
+            <h3>Retirement Calculator Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="tip-content">
+                        <h4>Run Multiple Scenarios</h4>
+                        <p>Compare different contribution levels and retirement ages to find the strategy that works best for you.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-piggy-bank"></i>
+                    <div class="tip-content">
+                        <h4>Increase Contributions Gradually</h4>
+                        <p>Even small increases to your contribution rate can have a significant impact over time due to compound growth.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="tip-content">
+                        <h4>Consider Working Longer</h4>
+                        <p>Working even one or two years longer can dramatically improve your retirement security.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <div class="tip-content">
+                        <h4>Review Regularly</h4>
+                        <p>Update your projections annually or when your financial situation changes significantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity for scenario calculations
+        document.addEventListener('DOMContentLoaded', function() {
+            const scenarioBtns = document.querySelectorAll('.scenario-btn');
+            
+            scenarioBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const scenario = this.closest('.scenario-card');
+                    const scenarioType = scenario.classList.contains('scenario-a') ? 'A' :
+                                       scenario.classList.contains('scenario-b') ? 'B' : 'C';
+                    
+                    // Add visual feedback
+                    this.innerHTML = '<i class="fas fa-check"></i> Applied';
+                    this.classList.add('applied');
+                    
+                    // In a real application, this would update the calculations
+                    setTimeout(() => {
+                        this.innerHTML = 'Apply This Scenario';
+                        this.classList.remove('applied');
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

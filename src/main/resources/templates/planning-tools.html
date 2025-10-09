@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Planning Tools - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="tools-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <span>Voya Retirement</span>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/logout}" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/tools}" class="active">Planning Tools</a></li>
+            <li><a th:href="@{/contributions}">Contributions</a></li>
+            <li><a th:href="@{/income-sources}">Income Sources</a></li>
+            <li><a th:href="@{/profile}">Profile</a></li>
+            <li><a th:href="@{/contact-support}">Contact & Support</a></li>
+            <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Retirement Planning Tools</h1>
+            <p>Manage your contributions, income sources, and plan for your financial future</p>
+        </div>
+
+        <!-- Planning Tools Grid -->
+        <div class="tools-grid">
+            <!-- Contributions Tool -->
+            <div class="tool-card">
+                <div class="tool-icon contributions">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Contributions</h3>
+                    <p>Adjust your retirement contribution amounts and schedule</p>
+                    <a href="/contributions" class="tool-link">Manage Contributions</a>
+                </div>
+            </div>
+
+            <!-- Other Retirement Income Tool -->
+            <div class="tool-card">
+                <div class="tool-icon income">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Other Retirement Income</h3>
+                    <p>Add pensions, IRAs, and other retirement income sources</p>
+                    <a href="/income-sources" class="tool-link">View Income Sources</a>
+                </div>
+            </div>
+
+            <!-- Retirement Age & Goal Tool -->
+            <div class="tool-card">
+                <div class="tool-icon goals">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Retirement Age & Goal</h3>
+                    <p>Set your target retirement age and financial goals</p>
+                    <a href="/retirement-planner" class="tool-link">Set Goals</a>
+                </div>
+            </div>
+
+            <!-- Social Security Estimator -->
+            <div class="tool-card">
+                <div class="tool-icon social-security">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Social Security Estimator</h3>
+                    <p>Estimate your Social Security benefits at retirement</p>
+                    <a href="/social-security" class="tool-link">Estimate Benefits</a>
+                </div>
+            </div>
+
+            <!-- Investment Strategy Tool -->
+            <div class="tool-card">
+                <div class="tool-icon investment">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Investment Strategy</h3>
+                    <p>Review and adjust your investment allocation</p>
+                    <a href="/investment-strategy" class="tool-link">Review Strategy</a>
+                </div>
+            </div>
+
+            <!-- Retirement Calculator -->
+            <div class="tool-card">
+                <div class="tool-icon calculator">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="tool-content">
+                    <h3>Retirement Calculator</h3>
+                    <p>Run scenarios and see how changes affect your retirement</p>
+                    <a href="/retirement-calculator" class="tool-link">Use Calculator</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Section -->
+        <div class="quick-stats">
+            <h2>Your Retirement Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$6,965</div>
+                    <div class="stat-label">Projected Monthly Income</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$106,966</div>
+                    <div class="stat-label">Current Balance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">On Track</div>
+                    <div class="stat-label">Retirement Status</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional Links -->
+        <div class="additional-links">
+            <div class="links-container">
+                <h3>Need Help?</h3>
+                <div class="help-links">
+                    <a href="/contact-support" class="help-link">
+                        <i class="fas fa-phone"></i> Contact & Support
+                    </a>
+                    <a href="/privacy-how-it-works" class="help-link">
+                        <i class="fas fa-shield-alt"></i> Privacy & How This Works
+                    </a>
+                    <a href="/profile" class="help-link">
+                        <i class="fas fa-user"></i> Profile Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Voya Financial. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Security</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

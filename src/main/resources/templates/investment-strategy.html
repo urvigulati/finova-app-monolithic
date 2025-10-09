@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Investment Strategy - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="investment-strategy-page">
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-circle voya-icon"></i>
+                <span class="nav-title">Voya Retirement</span>
+            </div>
+            <div class="nav-actions">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/tools" class="nav-link">Planning Tools</a>
+                <a href="/logout" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Your Investment Strategy</h1>
+        </div>
+
+        <!-- Current Asset Allocation Header -->
+        <div class="allocation-header">
+            <div class="allocation-info">
+                <h2>Current Asset Allocation</h2>
+                <p>Your portfolio is currently invested in a <strong th:text="${currentStrategy}">Moderate Growth</strong> strategy aligned with your risk profile</p>
+            </div>
+            <div class="portfolio-value">
+                <span class="value-label">Total Portfolio Value</span>
+                <span class="value-amount" th:text="${portfolioValue}">$106,965</span>
+            </div>
+        </div>
+
+        <!-- Main Investment Layout -->
+        <div class="investment-layout">
+            <!-- Asset Allocation Breakdown -->
+            <div class="allocation-section">
+                <h3>Asset Allocation Breakdown</h3>
+                
+                <div class="allocation-items">
+                    <!-- Stocks -->
+                    <div class="allocation-item">
+                        <div class="allocation-info">
+                            <span class="asset-type">Stocks (Equity)</span>
+                            <span class="allocation-percentage" th:text="${stocksPercentage + '%'}">65%</span>
+                        </div>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill stocks" th:style="'width: ' + ${stocksPercentage} + '%'"></div>
+                        </div>
+                        <div class="allocation-amount" th:text="${stocksAmount}">$69,528</div>
+                    </div>
+
+                    <!-- Bonds -->
+                    <div class="allocation-item">
+                        <div class="allocation-info">
+                            <span class="asset-type">Bonds (Fixed Income)</span>
+                            <span class="allocation-percentage" th:text="${bondsPercentage + '%'}">30%</span>
+                        </div>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill bonds" th:style="'width: ' + ${bondsPercentage} + '%'"></div>
+                        </div>
+                        <div class="allocation-amount" th:text="${bondsAmount}">$32,090</div>
+                    </div>
+
+                    <!-- Cash -->
+                    <div class="allocation-item">
+                        <div class="allocation-info">
+                            <span class="asset-type">Cash & Short-term</span>
+                            <span class="allocation-percentage" th:text="${cashPercentage + '%'}">5%</span>
+                        </div>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill cash" th:style="'width: ' + ${cashPercentage} + '%'"></div>
+                        </div>
+                        <div class="allocation-amount" th:text="${cashAmount}">$5,348</div>
+                    </div>
+                </div>
+
+                <!-- Risk Level -->
+                <div class="risk-level">
+                    <span class="risk-label">Risk Level</span>
+                    <span class="risk-value moderate" th:text="${riskLevel}">Moderate</span>
+                </div>
+            </div>
+
+            <!-- Change Investment Strategy -->
+            <div class="strategy-section">
+                <h3>Change Investment Strategy</h3>
+                
+                <div class="strategy-selector">
+                    <label for="riskProfile" class="form-label">Select Risk Profile</label>
+                    <select id="riskProfile" name="riskProfile" class="form-select strategy-select">
+                        <option value="Conservative (Capital preservation)">Conservative (Capital preservation)</option>
+                        <option value="Moderate (Balanced growth)" selected>Moderate (Balanced growth)</option>
+                        <option value="Aggressive (Maximum growth)">Aggressive (Maximum growth)</option>
+                    </select>
+                    <i class="fas fa-chevron-down select-icon"></i>
+                </div>
+
+                <!-- Strategy Description -->
+                <div class="strategy-description">
+                    <div class="strategy-card moderate-strategy">
+                        <h4>Moderate Strategy</h4>
+                        <ul class="strategy-features">
+                            <li><i class="fas fa-check"></i> 65% Stocks for growth potential</li>
+                            <li><i class="fas fa-check"></i> 30% Bonds for stability</li>
+                            <li><i class="fas fa-check"></i> 5% Cash for liquidity</li>
+                            <li><i class="fas fa-check"></i> Balanced approach to risk and return</li>
+                            <li><i class="fas fa-check"></i> Suitable for 15-25 years to retirement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="strategy-actions">
+                    <button class="btn btn-primary change-strategy-btn">
+                        Change Strategy
+                    </button>
+                    <a href="#" class="strategy-link">Learn more about investment strategies →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Summary -->
+        <div class="performance-section">
+            <div class="performance-header">
+                <i class="fas fa-chart-line performance-icon"></i>
+                <h3>Performance Summary (Last 12 Months)</h3>
+            </div>
+            
+            <div class="performance-metrics">
+                <div class="metric-item">
+                    <span class="metric-label">Return</span>
+                    <span class="metric-value positive" th:text="${returnPercentage}">+8.4%</span>
+                </div>
+                
+                <div class="metric-item">
+                    <span class="metric-label">Contributions</span>
+                    <span class="metric-value" th:text="${contributions}">$7,800</span>
+                </div>
+                
+                <div class="metric-item">
+                    <span class="metric-label">Total Gain</span>
+                    <span class="metric-value positive" th:text="${totalGain}">$8,973</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Education -->
+        <div class="education-section">
+            <h3>Investment Strategy Education</h3>
+            <div class="education-cards">
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="education-content">
+                        <h4>Diversification</h4>
+                        <p>Spreading investments across different asset classes helps reduce risk while maintaining growth potential.</p>
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="education-content">
+                        <h4>Time Horizon</h4>
+                        <p>Your investment strategy should align with your time until retirement and risk tolerance.</p>
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="education-content">
+                        <h4>Rebalancing</h4>
+                        <p>Regular portfolio rebalancing helps maintain your target asset allocation and manage risk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

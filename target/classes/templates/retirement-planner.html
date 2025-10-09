@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Retirement - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="planner-page">
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-circle voya-icon"></i>
+                <span class="nav-title">Voya Retirement</span>
+            </div>
+            <div class="nav-actions">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/tools" class="nav-link">Planning Tools</a>
+                <a href="/logout" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Plan Your Retirement</h1>
+        </div>
+
+        <!-- Planning Form Section -->
+        <form th:action="@{/retirement-planner/calculate}" method="post" class="retirement-planning-form">
+            <div class="planning-grid">
+                <!-- Retirement Timeline Card -->
+                <div class="planning-card">
+                    <h2>Retirement Timeline</h2>
+                    
+                    <div class="form-group">
+                        <label for="currentAge" class="form-label">Current Age</label>
+                        <input type="number" 
+                               id="currentAge" 
+                               name="currentAge" 
+                               class="form-input" 
+                               th:value="${currentAge}" 
+                               min="18" 
+                               max="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetRetirementAge" class="form-label">Target Retirement Age</label>
+                        <input type="number" 
+                               id="targetRetirementAge" 
+                               name="targetRetirementAge" 
+                               class="form-input" 
+                               th:value="${targetRetirementAge}" 
+                               min="50" 
+                               max="80" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearsUntilRetirement" class="form-label">Years Until Retirement</label>
+                        <input type="number" 
+                               id="yearsUntilRetirement" 
+                               name="yearsUntilRetirement" 
+                               class="form-input readonly-input" 
+                               th:value="${yearsUntilRetirement}" 
+                               readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedRetirementDuration" class="form-label">Expected Retirement Duration (years)</label>
+                        <input type="number" 
+                               id="expectedRetirementDuration" 
+                               name="expectedRetirementDuration" 
+                               class="form-input" 
+                               th:value="${expectedRetirementDuration}" 
+                               min="10" 
+                               max="50" />
+                    </div>
+                </div>
+
+                <!-- Financial Goals Card -->
+                <div class="planning-card">
+                    <h2>Financial Goals</h2>
+
+                    <div class="form-group">
+                        <label for="desiredMonthlyIncome" class="form-label">Desired Monthly Income (in today's dollars)</label>
+                        <input type="number" 
+                               id="desiredMonthlyIncome" 
+                               name="desiredMonthlyIncome" 
+                               class="form-input" 
+                               th:value="${desiredMonthlyIncome}" 
+                               min="1000" 
+                               step="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedInflationRate" class="form-label">Expected Inflation Rate (%)</label>
+                        <input type="number" 
+                               id="expectedInflationRate" 
+                               name="expectedInflationRate" 
+                               class="form-input" 
+                               th:value="${expectedInflationRate}" 
+                               min="1" 
+                               max="10" 
+                               step="0.1" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedInvestmentReturn" class="form-label">Expected Investment Return (%)</label>
+                        <input type="number" 
+                               id="expectedInvestmentReturn" 
+                               name="expectedInvestmentReturn" 
+                               class="form-input" 
+                               th:value="${expectedInvestmentReturn}" 
+                               min="3" 
+                               max="15" 
+                               step="0.1" />
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary calculate-btn">
+                            Calculate Retirement Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Retirement Projection Summary -->
+        <div class="projection-summary">
+            <div class="summary-header">
+                <h2>Retirement Projection Summary</h2>
+                <p>Based on your current plan, at age <span th:text="${targetRetirementAge}">65</span> you will have:</p>
+            </div>
+            
+            <div class="summary-highlight">
+                <div class="highlight-amount" th:text="${projectedBalance}">$1,847,320</div>
+                <div class="highlight-subtext">
+                    This will provide approximately 
+                    <span th:text="${projectedMonthlyIncome}">$6,965</span>/month in retirement income
+                </div>
+                <div class="success-indicator">
+                    <i class="fas fa-check-circle"></i>
+                    <span>You are on track to meet your retirement goals!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${param.calculated}" class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span>Your retirement plan has been calculated successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        // Auto-calculate years until retirement
+        function updateYearsUntilRetirement() {
+            const currentAge = parseInt(document.getElementById('currentAge').value) || 0;
+            const targetAge = parseInt(document.getElementById('targetRetirementAge').value) || 0;
+            const yearsUntil = Math.max(0, targetAge - currentAge);
+            document.getElementById('yearsUntilRetirement').value = yearsUntil;
+        }
+
+        // Add event listeners
+        document.getElementById('currentAge').addEventListener('input', updateYearsUntilRetirement);
+        document.getElementById('targetRetirementAge').addEventListener('input', updateYearsUntilRetirement);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', updateYearsUntilRetirement);
+    </script>
+</body>
+</html>

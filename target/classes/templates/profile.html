@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Voya Retirement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="profile-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">V</div>
+                <span>Voya Retirement</span>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/logout}" class="logout-link">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a th:href="@{/dashboard}">Dashboard</a></li>
+            <li><a th:href="@{/tools}">Planning Tools</a></li>
+            <li><a th:href="@{/contributions}">Contributions</a></li>
+            <li><a th:href="@{/income-sources}">Income Sources</a></li>
+            <li><a th:href="@{/profile}" class="active">Profile</a></li>
+            <li><a th:href="@{/contact-support}">Contact & Support</a></li>
+            <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>About Me</h1>
+        </div>
+
+        <!-- Profile Form -->
+        <form th:action="@{/profile/update}" method="post" class="profile-form">
+            <div class="profile-layout">
+                <!-- Personal Information Section -->
+                <div class="profile-section">
+                    <h2>Personal Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" 
+                               id="fullName" 
+                               name="fullName" 
+                               class="form-input" 
+                               th:value="${fullName}" 
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               class="form-input" 
+                               th:value="${email}" 
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" 
+                               id="phone" 
+                               name="phone" 
+                               class="form-input" 
+                               th:value="${phone}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                        <input type="text" 
+                               id="dateOfBirth" 
+                               name="dateOfBirth" 
+                               class="form-input date-input" 
+                               th:value="${dateOfBirth}" 
+                               placeholder="DD-MM-YYYY" />
+                        <i class="fas fa-calendar-alt date-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentAge" class="form-label">Current Age</label>
+                        <input type="number" 
+                               id="currentAge" 
+                               name="currentAge" 
+                               class="form-input readonly-input" 
+                               th:value="${currentAge}" 
+                               readonly />
+                    </div>
+                </div>
+
+                <!-- Financial Profile Section -->
+                <div class="profile-section">
+                    <h2>Financial Profile</h2>
+                    
+                    <div class="form-group">
+                        <label for="annualSalary" class="form-label">Annual Salary</label>
+                        <input type="number" 
+                               id="annualSalary" 
+                               name="annualSalary" 
+                               class="form-input" 
+                               th:value="${annualSalary}" 
+                               min="0" 
+                               step="1000" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="riskTolerance" class="form-label">Risk Tolerance</label>
+                        <select id="riskTolerance" name="riskTolerance" class="form-select">
+                            <option value="Conservative (Capital preservation)">Conservative (Capital preservation)</option>
+                            <option value="Moderate (Balanced)" selected>Moderate (Balanced)</option>
+                            <option value="Aggressive (Maximum growth)">Aggressive (Maximum growth)</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employmentStatus" class="form-label">Employment Status</label>
+                        <select id="employmentStatus" name="employmentStatus" class="form-select">
+                            <option value="Full-time Employee" selected>Full-time Employee</option>
+                            <option value="Part-time Employee">Part-time Employee</option>
+                            <option value="Self-employed">Self-employed</option>
+                            <option value="Retired">Retired</option>
+                            <option value="Unemployed">Unemployed</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearsWithEmployer" class="form-label">Years with Current Employer</label>
+                        <input type="number" 
+                               id="yearsWithEmployer" 
+                               name="yearsWithEmployer" 
+                               class="form-input" 
+                               th:value="${yearsWithEmployer}" 
+                               min="0" 
+                               max="50" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maritalStatus" class="form-label">Marital Status</label>
+                        <select id="maritalStatus" name="maritalStatus" class="form-select">
+                            <option value="Single">Single</option>
+                            <option value="Married" selected>Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="profile-actions">
+                <button type="submit" class="btn btn-primary save-profile-btn">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div th:if="${param.updated}" class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span>Your profile has been updated successfully!</span>
+        </div>
+
+        <!-- Profile Information Cards -->
+        <div class="profile-cards">
+            <div class="info-card retirement-readiness">
+                <div class="card-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Retirement Readiness</h3>
+                    <p>Based on your current profile, you are <strong>on track</strong> to meet your retirement goals.</p>
+                    <a href="/retirement-planner" class="card-link">Review Retirement Plan →</a>
+                </div>
+            </div>
+
+            <div class="info-card investment-strategy">
+                <div class="card-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Investment Strategy</h3>
+                    <p>Your <strong>Moderate (Balanced)</strong> risk tolerance aligns with a diversified growth strategy.</p>
+                    <a href="/investment-strategy" class="card-link">View Investment Strategy →</a>
+                </div>
+            </div>
+
+            <div class="info-card social-security">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Social Security Benefits</h3>
+                    <p>Estimate your Social Security benefits based on your work history and current earnings.</p>
+                    <a href="/social-security" class="card-link">Calculate Benefits →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Tips -->
+        <div class="profile-tips">
+            <h3>Profile Management Tips</h3>
+            <div class="tips-list">
+                <div class="tip-item">
+                    <i class="fas fa-sync-alt"></i>
+                    <div class="tip-content">
+                        <h4>Keep Information Current</h4>
+                        <p>Update your profile annually or when your financial situation changes to ensure accurate projections.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <i class="fas fa-user-shield"></i>
+                    <div class="tip-content">
+                        <h4>Privacy & Security</h4>
+                        <p>Your personal and financial information is securely encrypted and protected with industry-standard security measures.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="tip-content">
+                        <h4>Impact on Calculations</h4>
+                        <p>Changes to your profile information will automatically update your retirement projections and recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Voya Financial. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a th:href="@{/privacy-how-it-works}">Privacy & How This Works</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Security</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Auto-calculate age from date of birth
+        function calculateAge() {
+            const dobInput = document.getElementById('dateOfBirth').value;
+            if (dobInput) {
+                try {
+                    const dobParts = dobInput.split('-');
+                    if (dobParts.length === 3) {
+                        const dob = new Date(dobParts[2], dobParts[1] - 1, dobParts[0]); // YYYY, MM-1, DD
+                        const today = new Date();
+                        let age = today.getFullYear() - dob.getFullYear();
+                        const monthDiff = today.getMonth() - dob.getMonth();
+                        
+                        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                            age--;
+                        }
+                        
+                        if (age >= 0 && age <= 120) {
+                            document.getElementById('currentAge').value = age;
+                        }
+                    }
+                } catch (e) {
+                    // Ignore invalid dates
+                }
+            }
+        }
+
+        // Add event listener for date of birth changes
+        document.getElementById('dateOfBirth').addEventListener('blur', calculateAge);
+    </script>
+</body>
+</html>
