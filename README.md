@@ -1,4 +1,4 @@
-# Finova Financial Retirement Planning Application
+# Finova Retirement Planning Application
 
 A comprehensive Spring Boot application for retirement planning and financial management, modeled after the Finova Financial platform. This application provides users with tools to manage retirement contributions, track income sources, and plan for their financial future.
 
