@@ -15,7 +15,7 @@
     <groupId>com.voya</groupId>
     <artifactId>retirement-app</artifactId>
     <version>1.0.0</version>
-    <name>Voya Retirement Planning Application</name>
+    <name>Finova Retirement Planning Application</name>
     <description>Spring Boot application for retirement planning and financial management</description>
 
     <properties>

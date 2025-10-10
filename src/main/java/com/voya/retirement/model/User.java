@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * User entity representing authenticated users in the Voya Retirement system
+ * User entity representing authenticated users in the Finova Retirement system
  */
 @Entity
 @Table(name = "users")

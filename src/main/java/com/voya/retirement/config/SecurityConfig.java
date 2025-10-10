@@ -10,7 +10,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 /**
- * Spring Security configuration for the Voya Retirement application
+ * Spring Security configuration for the Finova Retirement application
  * Handles authentication, authorization, and login/logout flows
  */
 @Configuration

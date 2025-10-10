@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * Main Spring Boot application class for Voya Retirement Planning Application
+ * Main Spring Boot application class for Finova Retirement Planning Application
  * 
  * This application provides a comprehensive retirement planning platform with:
  * - User authentication and session management

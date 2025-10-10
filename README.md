@@ -1,6 +1,6 @@
-# Voya Financial Retirement Planning Application
+# Finova Financial Retirement Planning Application
 
-A comprehensive Spring Boot application for retirement planning and financial management, modeled after the Voya Financial platform. This application provides users with tools to manage retirement contributions, track income sources, and plan for their financial future.
+A comprehensive Spring Boot application for retirement planning and financial management, modeled after the Finova Financial platform. This application provides users with tools to manage retirement contributions, track income sources, and plan for their financial future.
 
 ## 🌟 Features
 
@@ -26,7 +26,7 @@ A comprehensive Spring Boot application for retirement planning and financial ma
 - **Profile Management**: Personal and financial information with automatic calculations
 
 ### User Interface
-- Responsive design matching Voya Financial branding
+- Responsive design matching Finova Financial branding
 - Modern UI with orange and blue color scheme
 - Mobile-friendly interface
 - Intuitive navigation and user experience
@@ -38,7 +38,7 @@ A comprehensive Spring Boot application for retirement planning and financial ma
 - **Database**: H2 (in-memory) for development, easily configurable for production databases
 - **Frontend**: Thymeleaf templates with modern CSS
 - **Build Tool**: Maven
-- **Styling**: Custom CSS with Voya Financial brand colors and responsive design
+- **Styling**: Custom CSS with Finova Financial brand colors and responsive design
 
 ## 📋 Prerequisites
 
@@ -128,10 +128,10 @@ src/
 
 ## 🎨 UI/UX Design
 
-The application closely follows the Voya Financial design system:
+The application closely follows the Finova Financial design system:
 
 ### Color Palette
-- **Primary Orange**: #FF6A35 (Voya brand color)
+- **Primary Orange**: #FF6A35 (Finova brand color)
 - **Primary Blue**: #1E88E5 (Secondary brand color)
 - **Accent Teal**: #26A69A
 - **Neutral Grays**: #424242, #757575, #E0E0E0, #F5F5F5

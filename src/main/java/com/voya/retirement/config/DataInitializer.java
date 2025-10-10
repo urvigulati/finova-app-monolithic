@@ -66,7 +66,7 @@ public class DataInitializer implements CommandLineRunner {
         // For simplicity, we'll let the dashboard controller create it on-the-fly
 
         System.out.println("=================================================");
-        System.out.println("Sample users created for Voya Retirement App:");
+        System.out.println("Sample users created for Finova Retirement App:");
         System.out.println("Username: demo, Password: password");
         System.out.println("Username: chris.smith, Password: password");
         System.out.println("=================================================");

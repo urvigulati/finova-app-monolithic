@@ -7,14 +7,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Authentication controller handling login and logout functionality
- * Based on the Voya Financial login page design from the UI screenshots
+ * Based on the Finova Financial login page design from the UI screenshots
  */
 @Controller
 public class AuthController {
 
     /**
      * Display the login page
-     * Matches the Voya Financial branded login form from screenshot 1
+     * Matches the Finova Financial branded login form from screenshot 1
      */
     @GetMapping("/login")
     public String login(@RequestParam(value = "error", required = false) String error,
