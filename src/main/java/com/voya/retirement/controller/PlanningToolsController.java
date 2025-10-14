@@ -319,7 +319,7 @@ public class PlanningToolsController {
             .orElseThrow(() -> new RuntimeException("User not found"));
         
         model.addAttribute("user", user);
-        model.addAttribute("phoneNumber", "1-800-VOYA-123");
+        model.addAttribute("phoneNumber", "1-800-FINOVA-123");
         model.addAttribute("supportEmail", "support@finova.com");
         model.addAttribute("operatingHours", "Monday - Friday, 8am - 8pm ET");
         model.addAttribute("chatStatus", "Online");
