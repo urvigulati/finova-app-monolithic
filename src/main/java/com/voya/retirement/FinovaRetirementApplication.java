@@ -1,4 +1,4 @@
-package com.voya.retirement;
+package com.finova.retirement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,9 +14,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * - Retirement planning calculators and tools
  */
 @SpringBootApplication
-public class VoyaRetirementApplication {
+public class FinovaRetirementApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(VoyaRetirementApplication.class, args);
+        SpringApplication.run(FinovaRetirementApplication.class, args);
     }
 }

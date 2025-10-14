@@ -1,8 +1,8 @@
-package com.voya.retirement.config;
+package com.finova.retirement.config;
 
-import com.voya.retirement.model.User;
-import com.voya.retirement.model.RetirementAccount;
-import com.voya.retirement.repository.UserRepository;
+import com.finova.retirement.model.User;
+import com.finova.retirement.model.RetirementAccount;
+import com.finova.retirement.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;

@@ -1,10 +1,10 @@
-package com.voya.retirement.controller;
+package com.finova.retirement.controller;
 
-import com.voya.retirement.model.User;
-import com.voya.retirement.model.RetirementAccount;
-import com.voya.retirement.model.Contribution;
-import com.voya.retirement.model.IncomeSource;
-import com.voya.retirement.repository.UserRepository;
+import com.finova.retirement.model.User;
+import com.finova.retirement.model.RetirementAccount;
+import com.finova.retirement.model.Contribution;
+import com.finova.retirement.model.IncomeSource;
+import com.finova.retirement.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -320,7 +320,7 @@ public class PlanningToolsController {
         
         model.addAttribute("user", user);
         model.addAttribute("phoneNumber", "1-800-VOYA-123");
-        model.addAttribute("supportEmail", "support@voya.com");
+        model.addAttribute("supportEmail", "support@finova.com");
         model.addAttribute("operatingHours", "Monday - Friday, 8am - 8pm ET");
         model.addAttribute("chatStatus", "Online");
         
@@ -381,13 +381,13 @@ public class PlanningToolsController {
     private List<IncomeSource> getSampleIncomeSources() {
         List<IncomeSource> sources = new ArrayList<>();
         
-        // 401k - Voya
+        // 401k - Finova
         IncomeSource source1 = new IncomeSource();
         source1.setSourceType("401k");
-        source1.setSourceName("401(k) - Voya");
+        source1.setSourceName("401(k) - Finova");
         source1.setCurrentBalance(new BigDecimal("106965.67"));
         source1.setProjectedMonthlyIncome(new BigDecimal("2980"));
-        source1.setProvider("Voya");
+        source1.setProvider("Finova");
         sources.add(source1);
         
         // Traditional IRA - Fidelity

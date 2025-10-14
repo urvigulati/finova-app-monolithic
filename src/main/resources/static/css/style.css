@@ -4,17 +4,17 @@
 
 /* Root Variables - Finova Brand Colors */
 :root {
-    --voya-orange: #FF6A35;
-    --voya-orange-light: #FF8B66;
-    --voya-orange-dark: #E55A2B;
-    --voya-blue: #1E88E5;
-    --voya-blue-dark: #1565C0;
-    --voya-blue-light: #42A5F5;
-    --voya-teal: #26A69A;
-    --voya-gray-dark: #424242;
-    --voya-gray-medium: #757575;
-    --voya-gray-light: #E0E0E0;
-    --voya-gray-lighter: #F5F5F5;
+    --finova-orange: #FF6A35;
+    --finova-orange-light: #FF8B66;
+    --finova-orange-dark: #E55A2B;
+    --finova-blue: #1E88E5;
+    --finova-blue-dark: #1565C0;
+    --finova-blue-light: #42A5F5;
+    --finova-teal: #26A69A;
+    --finova-gray-dark: #424242;
+    --finova-gray-medium: #757575;
+    --finova-gray-light: #E0E0E0;
+    --finova-gray-lighter: #F5F5F5;
     --white: #FFFFFF;
     --success-green: #4CAF50;
     --warning-yellow: #FF9800;
@@ -35,12 +35,12 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     line-height: 1.6;
-    color: var(--voya-gray-dark);
-    background-color: var(--voya-gray-lighter);
+    color: var(--finova-gray-dark);
+    background-color: var(--finova-gray-lighter);
 }
 
 h1, h2, h3, h4, h5, h6 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     font-weight: 600;
     line-height: 1.3;
     margin-bottom: 0.5rem;
@@ -52,13 +52,13 @@ h3 { font-size: 1.5rem; }
 h4 { font-size: 1.25rem; }
 
 a {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     text-decoration: none;
     transition: var(--transition);
 }
 
 a:hover {
-    color: var(--voya-blue-dark);
+    color: var(--finova-blue-dark);
 }
 
 /* ==========================================================================
@@ -68,7 +68,7 @@ a:hover {
 /* Main Header */
 .header {
     background: var(--white);
-    border-bottom: 1px solid var(--voya-gray-light);
+    border-bottom: 1px solid var(--finova-gray-light);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -93,7 +93,7 @@ a:hover {
 .logo-icon {
     width: 40px;
     height: 40px;
-    background: var(--voya-orange);
+    background: var(--finova-orange);
     color: var(--white);
     border-radius: 50%;
     display: flex;
@@ -106,7 +106,7 @@ a:hover {
 .logo span {
     font-size: 1.5rem;
     font-weight: 600;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .header-actions {
@@ -115,7 +115,7 @@ a:hover {
 }
 
 .logout-link {
-    background: var(--voya-orange);
+    background: var(--finova-orange);
     color: var(--white);
     padding: 0.5rem 1rem;
     border-radius: var(--border-radius);
@@ -125,15 +125,15 @@ a:hover {
 }
 
 .logout-link:hover {
-    background: var(--voya-orange-dark);
+    background: var(--finova-orange-dark);
     transform: translateY(-1px);
     color: var(--white);
 }
 
 /* Main Navigation */
 .main-nav {
-    background: var(--voya-gray-lighter);
-    border-bottom: 1px solid var(--voya-gray-light);
+    background: var(--finova-gray-lighter);
+    border-bottom: 1px solid var(--finova-gray-light);
 }
 
 .main-nav ul {
@@ -152,7 +152,7 @@ a:hover {
 .main-nav a {
     display: block;
     padding: 1rem 1.5rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     text-decoration: none;
     font-weight: 500;
     transition: var(--transition);
@@ -161,9 +161,9 @@ a:hover {
 
 .main-nav a:hover,
 .main-nav a.active {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     background: var(--white);
-    border-bottom-color: var(--voya-blue);
+    border-bottom-color: var(--finova-blue);
 }
 
 /* Main Content Container */
@@ -183,7 +183,7 @@ a:hover {
 }
 
 .page-header h1 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     font-size: 2.5rem;
     margin-bottom: 1rem;
     font-weight: 300;
@@ -192,14 +192,14 @@ a:hover {
 .header-underline {
     width: 100px;
     height: 4px;
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     margin: 0 auto;
     border-radius: 2px;
 }
 
 /* Footer */
 .footer {
-    background: var(--voya-gray-dark);
+    background: var(--finova-gray-dark);
     color: var(--white);
     padding: 2rem 0;
     margin-top: 4rem;
@@ -225,7 +225,7 @@ a:hover {
 }
 
 .footer-links a {
-    color: var(--voya-gray-light);
+    color: var(--finova-gray-light);
     text-decoration: none;
     transition: var(--transition);
 }
@@ -280,14 +280,14 @@ a:hover {
     
     .main-nav a {
         padding: 0.75rem 1rem;
-        border-bottom: 1px solid var(--voya-gray-light);
+        border-bottom: 1px solid var(--finova-gray-light);
         border-left: 3px solid transparent;
     }
     
     .main-nav a:hover,
     .main-nav a.active {
-        border-bottom-color: var(--voya-gray-light);
-        border-left-color: var(--voya-blue);
+        border-bottom-color: var(--finova-gray-light);
+        border-left-color: var(--finova-blue);
     }
     
     .footer-links {
@@ -301,7 +301,7 @@ a:hover {
    ========================================================================== */
 
 .login-page {
-    background: linear-gradient(135deg, var(--voya-orange) 0%, var(--voya-blue) 100%);
+    background: linear-gradient(135deg, var(--finova-orange) 0%, var(--finova-blue) 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -324,7 +324,7 @@ a:hover {
 }
 
 .logo h1 {
-    color: var(--voya-orange);
+    color: var(--finova-orange);
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: -1px;
@@ -332,7 +332,7 @@ a:hover {
 }
 
 .logo p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 1rem;
     letter-spacing: 2px;
     margin-top: -0.5rem;
@@ -348,7 +348,7 @@ a:hover {
 
 .form-label {
     display: block;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-weight: 500;
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
@@ -357,7 +357,7 @@ a:hover {
 .form-input {
     width: 100%;
     padding: 0.875rem 1rem;
-    border: 2px solid var(--voya-gray-light);
+    border: 2px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     font-size: 1rem;
     transition: var(--transition);
@@ -366,7 +366,7 @@ a:hover {
 
 .form-input:focus {
     outline: none;
-    border-color: var(--voya-blue);
+    border-color: var(--finova-blue);
     box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
 }
 
@@ -381,7 +381,7 @@ a:hover {
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     cursor: pointer;
     font-size: 1.1rem;
 }
@@ -397,17 +397,17 @@ a:hover {
     align-items: center;
     cursor: pointer;
     font-size: 0.9rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
 }
 
 .checkbox-label input[type="checkbox"] {
     margin-right: 0.5rem;
-    accent-color: var(--voya-blue);
+    accent-color: var(--finova-blue);
 }
 
 .login-btn {
     width: 100%;
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 1rem;
     border: none;
@@ -420,7 +420,7 @@ a:hover {
 }
 
 .login-btn:hover {
-    background: var(--voya-blue-dark);
+    background: var(--finova-blue-dark);
     transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
 }
@@ -431,7 +431,7 @@ a:hover {
 }
 
 .forgot-link {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     font-size: 0.9rem;
 }
 
@@ -439,13 +439,13 @@ a:hover {
     text-align: center;
     margin-top: 1.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--voya-gray-light);
-    color: var(--voya-gray-medium);
+    border-top: 1px solid var(--finova-gray-light);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
 }
 
 .signup-link-text {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     font-weight: 600;
 }
 
@@ -498,15 +498,15 @@ a:hover {
     gap: 0.5rem;
 }
 
-.voya-icon {
-    color: var(--voya-orange);
+.finova-icon {
+    color: var(--finova-orange);
     font-size: 1.5rem;
 }
 
 .nav-title {
     font-size: 1.5rem;
     font-weight: 600;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .nav-actions {
@@ -516,17 +516,17 @@ a:hover {
 }
 
 .nav-link {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-weight: 500;
     transition: var(--transition);
 }
 
 .nav-link:hover {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
 }
 
 .logout-link {
-    background: var(--voya-orange);
+    background: var(--finova-orange);
     color: var(--white);
     padding: 0.5rem 1rem;
     border-radius: var(--border-radius);
@@ -535,7 +535,7 @@ a:hover {
 }
 
 .logout-link:hover {
-    background: var(--voya-orange-dark);
+    background: var(--finova-orange-dark);
     transform: translateY(-1px);
 }
 
@@ -544,7 +544,7 @@ a:hover {
    ========================================================================== */
 
 .dashboard-page {
-    background-color: var(--voya-gray-lighter);
+    background-color: var(--finova-gray-lighter);
     min-height: 100vh;
 }
 
@@ -559,7 +559,7 @@ a:hover {
 }
 
 .welcome-section h1 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     font-size: 2.5rem;
     font-weight: 300;
 }
@@ -585,7 +585,7 @@ a:hover {
 }
 
 .card-header h3 {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     font-weight: 500;
     text-transform: uppercase;
@@ -596,7 +596,7 @@ a:hover {
 .amount-display {
     font-size: 2.5rem;
     font-weight: 700;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .status-card .card-content {
@@ -614,7 +614,7 @@ a:hover {
 
 /* Income Highlight Section */
 .income-highlight-section {
-    background: linear-gradient(135deg, var(--voya-orange), var(--voya-orange-light));
+    background: linear-gradient(135deg, var(--finova-orange), var(--finova-orange-light));
     padding: 3rem 2rem;
     border-radius: var(--border-radius);
     margin-bottom: 3rem;
@@ -674,12 +674,12 @@ a:hover {
 }
 
 .account-section h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1.5rem;
 }
 
 .account-card {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 2rem;
     border-radius: var(--border-radius);
@@ -714,7 +714,7 @@ a:hover {
 }
 
 .quick-actions h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1.5rem;
 }
 
@@ -752,16 +752,16 @@ a:hover {
     justify-content: center;
     font-size: 1.5rem;
     color: var(--white);
-    background: var(--voya-teal);
+    background: var(--finova-teal);
 }
 
 .action-content h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .action-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -782,12 +782,12 @@ a:hover {
 }
 
 .page-header h1 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .page-header p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 1.1rem;
 }
 
@@ -832,19 +832,19 @@ a:hover {
 .tool-icon.calculator { background: #4CAF50; }
 
 .tool-content h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
 }
 
 .tool-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 1.5rem;
     line-height: 1.5;
 }
 
 .tool-link {
     display: inline-block;
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 0.75rem 1.5rem;
     border-radius: var(--border-radius);
@@ -853,7 +853,7 @@ a:hover {
 }
 
 .tool-link:hover {
-    background: var(--voya-blue-dark);
+    background: var(--finova-blue-dark);
     transform: translateY(-2px);
     color: var(--white);
 }
@@ -869,7 +869,7 @@ a:hover {
 .quick-stats h2 {
     text-align: center;
     margin-bottom: 2rem;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .stats-grid {
@@ -886,12 +886,12 @@ a:hover {
 .stat-value {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     margin-bottom: 0.5rem;
 }
 
 .stat-label {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
 }
 
@@ -920,25 +920,25 @@ a:hover {
 
 .contribution-item {
     padding: 1rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     margin-bottom: 1rem;
 }
 
 .contribution-type h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .contribution-details {
     display: flex;
     justify-content: space-between;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
 }
 
 .contribution-summary {
-    border-top: 2px solid var(--voya-gray-light);
+    border-top: 2px solid var(--finova-gray-light);
     padding-top: 1rem;
 }
 
@@ -946,21 +946,21 @@ a:hover {
     display: flex;
     justify-content: space-between;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--voya-gray-light);
+    border-bottom: 1px solid var(--finova-gray-light);
 }
 
 .summary-item:last-child {
     border-bottom: none;
     font-weight: 600;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .summary-label {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
 }
 
 .summary-value {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     font-weight: 600;
 }
 
@@ -987,34 +987,34 @@ a:hover {
 }
 
 .btn-primary {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
 }
 
 .btn-primary:hover {
-    background: var(--voya-blue-dark);
+    background: var(--finova-blue-dark);
     transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background: var(--voya-gray-light);
-    color: var(--voya-gray-dark);
+    background: var(--finova-gray-light);
+    color: var(--finova-gray-dark);
 }
 
 .btn-secondary:hover {
-    background: var(--voya-gray-medium);
+    background: var(--finova-gray-medium);
     color: var(--white);
 }
 
 .contribution-notes {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 1.5rem;
     border-radius: var(--border-radius);
-    border-left: 4px solid var(--voya-orange);
+    border-left: 4px solid var(--finova-orange);
 }
 
 .contribution-notes h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
 }
 
@@ -1025,14 +1025,14 @@ a:hover {
 
 .contribution-notes li {
     padding: 0.25rem 0;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
 
 .contribution-notes li:before {
     content: "•";
-    color: var(--voya-orange);
+    color: var(--finova-orange);
     font-weight: bold;
     margin-right: 0.5rem;
 }
@@ -1062,7 +1062,7 @@ a:hover {
 
 .source-item {
     padding: 1.5rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     margin-bottom: 1rem;
     transition: var(--transition);
@@ -1079,13 +1079,13 @@ a:hover {
 }
 
 .source-type h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
     font-size: 1.1rem;
 }
 
 .source-balance {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     font-weight: 700;
     font-size: 1.25rem;
 }
@@ -1100,7 +1100,7 @@ a:hover {
 
 .income-item {
     padding: 1rem;
-    border-bottom: 1px solid var(--voya-gray-light);
+    border-bottom: 1px solid var(--finova-gray-light);
 }
 
 .income-item:last-child {
@@ -1114,23 +1114,23 @@ a:hover {
 }
 
 .source-name {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
 }
 
 .income-amount {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     font-weight: 600;
     font-size: 1.1rem;
 }
 
 .income-total {
-    border-top: 2px solid var(--voya-blue);
+    border-top: 2px solid var(--finova-blue);
     padding-top: 1rem;
 }
 
 .total-highlight {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 1.5rem;
     border-radius: var(--border-radius);
@@ -1160,7 +1160,7 @@ a:hover {
 .income-info h2 {
     text-align: center;
     margin-bottom: 2rem;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .info-grid {
@@ -1171,7 +1171,7 @@ a:hover {
 
 .info-card {
     padding: 1.5rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     text-align: center;
     transition: var(--transition);
@@ -1186,7 +1186,7 @@ a:hover {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: var(--voya-teal);
+    background: var(--finova-teal);
     color: var(--white);
     display: flex;
     align-items: center;
@@ -1196,12 +1196,12 @@ a:hover {
 }
 
 .info-content h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.75rem;
 }
 
 .info-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -1215,7 +1215,7 @@ a:hover {
 }
 
 .planning-tips h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 2rem;
 }
 
@@ -1230,23 +1230,23 @@ a:hover {
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: var(--border-radius);
 }
 
 .tip-item i {
-    color: var(--voya-orange);
+    color: var(--finova-orange);
     font-size: 1.25rem;
     margin-top: 0.25rem;
 }
 
 .tip-content h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .tip-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -1346,14 +1346,14 @@ a:hover {
 }
 
 .planning-card h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--voya-blue);
+    border-bottom: 2px solid var(--finova-blue);
     padding-bottom: 0.5rem;
 }
 
 .readonly-input {
-    background-color: var(--voya-gray-lighter) !important;
+    background-color: var(--finova-gray-lighter) !important;
     cursor: not-allowed;
 }
 
@@ -1364,7 +1364,7 @@ a:hover {
 }
 
 .projection-summary {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 3rem 2rem;
     border-radius: var(--border-radius);
@@ -1439,7 +1439,7 @@ a:hover {
     right: 1rem;
     top: 70%;
     transform: translateY(-50%);
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     pointer-events: none;
 }
 
@@ -1454,7 +1454,7 @@ a:hover {
     right: 1rem;
     top: 70%;
     transform: translateY(-50%);
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     pointer-events: none;
 }
 
@@ -1488,20 +1488,20 @@ a:hover {
 
 .benefit-header {
     font-size: 0.9rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 0.5rem;
 }
 
 .benefit-amount {
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .benefit-note {
     font-size: 0.85rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-style: italic;
 }
 
@@ -1516,7 +1516,7 @@ a:hover {
 
 /* Investment Strategy Styles */
 .allocation-header {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 2rem;
     border-radius: var(--border-radius);
@@ -1579,17 +1579,17 @@ a:hover {
 
 .asset-type {
     font-weight: 600;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .allocation-percentage {
     font-weight: 700;
-    color: var(--voya-blue);
+    color: var(--finova-blue);
 }
 
 .allocation-bar {
     height: 20px;
-    background: var(--voya-gray-light);
+    background: var(--finova-gray-light);
     border-radius: 10px;
     overflow: hidden;
     margin-bottom: 0.5rem;
@@ -1602,20 +1602,20 @@ a:hover {
 }
 
 .allocation-fill.stocks {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
 }
 
 .allocation-fill.bonds {
-    background: var(--voya-orange);
+    background: var(--finova-orange);
 }
 
 .allocation-fill.cash {
-    background: var(--voya-teal);
+    background: var(--finova-teal);
 }
 
 .allocation-amount {
     font-weight: 600;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     text-align: right;
 }
 
@@ -1624,13 +1624,13 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: var(--border-radius);
-    border-left: 4px solid var(--voya-orange);
+    border-left: 4px solid var(--finova-orange);
 }
 
 .risk-value.moderate {
-    color: var(--voya-orange);
+    color: var(--finova-orange);
     font-weight: 700;
 }
 
@@ -1639,10 +1639,10 @@ a:hover {
 }
 
 .strategy-card {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 1.5rem;
     border-radius: var(--border-radius);
-    border-left: 4px solid var(--voya-blue);
+    border-left: 4px solid var(--finova-blue);
 }
 
 .strategy-features {
@@ -1660,7 +1660,7 @@ a:hover {
 }
 
 .strategy-features i {
-    color: var(--voya-teal);
+    color: var(--finova-teal);
 }
 
 .strategy-actions {
@@ -1671,7 +1671,7 @@ a:hover {
 }
 
 .strategy-link {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     font-size: 0.9rem;
     text-decoration: none;
     transition: var(--transition);
@@ -1685,7 +1685,7 @@ a:hover {
     background: linear-gradient(135deg, #FFF3E0, #FFECB3);
     padding: 2rem;
     border-radius: var(--border-radius);
-    border-left: 4px solid var(--voya-orange);
+    border-left: 4px solid var(--finova-orange);
     margin-bottom: 3rem;
 }
 
@@ -1698,7 +1698,7 @@ a:hover {
 
 .performance-icon {
     font-size: 1.5rem;
-    color: var(--voya-orange);
+    color: var(--finova-orange);
 }
 
 .performance-metrics {
@@ -1714,14 +1714,14 @@ a:hover {
 .metric-label {
     display: block;
     font-size: 0.9rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 0.5rem;
 }
 
 .metric-value {
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
 }
 
 .metric-value.positive {
@@ -1744,7 +1744,7 @@ a:hover {
 
 .education-card {
     padding: 1.5rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     text-align: center;
     transition: var(--transition);
@@ -1759,7 +1759,7 @@ a:hover {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: var(--voya-teal);
+    background: var(--finova-teal);
     color: var(--white);
     display: flex;
     align-items: center;
@@ -1769,12 +1769,12 @@ a:hover {
 }
 
 .education-content h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.75rem;
 }
 
 .education-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -1811,15 +1811,15 @@ a:hover {
 }
 
 .scenario-card {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 1.5rem;
     border-radius: var(--border-radius);
-    border-left: 4px solid var(--voya-blue);
+    border-left: 4px solid var(--finova-blue);
     margin-bottom: 1.5rem;
 }
 
 .scenario-card h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
 }
 
@@ -1844,7 +1844,7 @@ a:hover {
 }
 
 .projection-section {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     padding: 3rem 2rem;
     border-radius: var(--border-radius);
@@ -1898,12 +1898,12 @@ a:hover {
 
 .btn-outline {
     background: transparent;
-    color: var(--voya-blue);
-    border: 2px solid var(--voya-blue);
+    color: var(--finova-blue);
+    border: 2px solid var(--finova-blue);
 }
 
 .btn-outline:hover {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
 }
 
@@ -1923,7 +1923,7 @@ a:hover {
 
 .tip-card {
     padding: 1.5rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     display: flex;
     align-items: flex-start;
@@ -1931,18 +1931,18 @@ a:hover {
 }
 
 .tip-card i {
-    color: var(--voya-orange);
+    color: var(--finova-orange);
     font-size: 1.5rem;
     margin-top: 0.25rem;
 }
 
 .tip-content h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .tip-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -1963,9 +1963,9 @@ a:hover {
 }
 
 .profile-section h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--voya-blue);
+    border-bottom: 2px solid var(--finova-blue);
     padding-bottom: 0.5rem;
 }
 
@@ -2011,23 +2011,23 @@ a:hover {
     justify-content: center;
     font-size: 1.5rem;
     color: var(--white);
-    background: var(--voya-teal);
+    background: var(--finova-teal);
 }
 
 .card-content h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.75rem;
 }
 
 .card-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 1rem;
     font-size: 0.9rem;
     line-height: 1.4;
 }
 
 .card-link {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     font-weight: 600;
     text-decoration: none;
     transition: var(--transition);
@@ -2049,7 +2049,7 @@ a:hover {
    ========================================================================== */
 
 .contact-hero {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     text-align: center;
     padding: 3rem 2rem;
@@ -2088,7 +2088,7 @@ a:hover {
 .contact-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    border-color: var(--voya-blue);
+    border-color: var(--finova-blue);
 }
 
 .contact-icon {
@@ -2098,7 +2098,7 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: 50%;
     transition: var(--transition);
 }
@@ -2108,13 +2108,13 @@ a:hover {
 }
 
 .contact-card h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
 
 .contact-details {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 1.5rem;
     line-height: 1.5;
 }
@@ -2122,7 +2122,7 @@ a:hover {
 .contact-primary {
     font-size: 1.3rem;
     font-weight: 600;
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     margin-bottom: 1.5rem;
 }
 
@@ -2138,7 +2138,7 @@ a:hover {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--voya-gray-medium);
+    background: var(--finova-gray-medium);
 }
 
 .status-indicator.online {
@@ -2187,7 +2187,7 @@ a:hover {
 }
 
 .chat-btn {
-    background: var(--voya-teal);
+    background: var(--finova-teal);
     color: var(--white);
 }
 
@@ -2201,7 +2201,7 @@ a:hover {
 }
 
 .additional-resources h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 2rem;
     text-align: center;
     font-size: 2rem;
@@ -2236,23 +2236,23 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: 50%;
 }
 
 .resource-content h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 0.5rem;
 }
 
 .resource-content p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     margin-bottom: 1rem;
     font-size: 0.9rem;
 }
 
 .resource-btn {
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
     border: none;
     padding: 0.5rem 1rem;
@@ -2263,7 +2263,7 @@ a:hover {
 }
 
 .resource-btn:hover {
-    background: var(--voya-blue-dark);
+    background: var(--finova-blue-dark);
 }
 
 /* ==========================================================================
@@ -2290,20 +2290,20 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: 50%;
     margin-bottom: 2rem;
 }
 
 .privacy-card h2,
 .how-it-works-card h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1.5rem;
     font-size: 2rem;
 }
 
 .privacy-guarantee {
-    background: var(--voya-teal);
+    background: var(--finova-teal);
     color: var(--white);
     padding: 1.5rem;
     border-radius: var(--border-radius);
@@ -2312,15 +2312,15 @@ a:hover {
 }
 
 .privacy-info-box {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 2rem;
     border-radius: var(--border-radius);
     margin-top: 2rem;
-    border-left: 4px solid var(--voya-blue);
+    border-left: 4px solid var(--finova-blue);
 }
 
 .privacy-info-box h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
 }
 
@@ -2333,12 +2333,12 @@ a:hover {
     padding: 0.5rem 0;
     padding-left: 1.5rem;
     position: relative;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
 }
 
 .privacy-list li::before {
     content: '•';
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     position: absolute;
     left: 0;
     font-weight: bold;
@@ -2356,7 +2356,7 @@ a:hover {
     top: 0;
     width: 2rem;
     height: 2rem;
-    background: var(--voya-orange);
+    background: var(--finova-orange);
     color: var(--white);
     border-radius: 50%;
     display: flex;
@@ -2367,13 +2367,13 @@ a:hover {
 }
 
 .methodology-step h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
 
 .methodology-step p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     line-height: 1.6;
 }
 
@@ -2394,7 +2394,7 @@ a:hover {
 }
 
 .disclaimer-text {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     line-height: 1.5;
 }
 
@@ -2407,7 +2407,7 @@ a:hover {
 }
 
 .security-features h2 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     text-align: center;
     margin-bottom: 3rem;
     font-size: 2rem;
@@ -2421,7 +2421,7 @@ a:hover {
 
 .security-item {
     padding: 2rem;
-    border: 1px solid var(--voya-gray-light);
+    border: 1px solid var(--finova-gray-light);
     border-radius: var(--border-radius);
     text-align: center;
     transition: var(--transition);
@@ -2430,7 +2430,7 @@ a:hover {
 .security-item:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow);
-    border-color: var(--voya-blue);
+    border-color: var(--finova-blue);
 }
 
 .security-icon {
@@ -2439,25 +2439,25 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     border-radius: 50%;
     margin: 0 auto 1rem;
 }
 
 .security-item h4 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
     font-size: 1.2rem;
 }
 
 .security-item p {
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-size: 0.9rem;
     line-height: 1.5;
 }
 
 .privacy-contact {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 2rem;
     border-radius: var(--border-radius);
     text-align: center;
@@ -2465,12 +2465,12 @@ a:hover {
 }
 
 .privacy-contact h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 1rem;
 }
 
 .privacy-contact a {
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     text-decoration: none;
     font-weight: 500;
 }
@@ -2482,7 +2482,7 @@ a:hover {
 .last-updated {
     margin-top: 1.5rem;
     font-size: 0.9rem;
-    color: var(--voya-gray-medium);
+    color: var(--finova-gray-medium);
     font-style: italic;
 }
 
@@ -2562,7 +2562,7 @@ a:hover {
 
 /* Additional Links Section */
 .additional-links {
-    background: var(--voya-gray-lighter);
+    background: var(--finova-gray-lighter);
     padding: 3rem 2rem;
     border-radius: var(--border-radius);
     margin-top: 3rem;
@@ -2570,7 +2570,7 @@ a:hover {
 }
 
 .links-container h3 {
-    color: var(--voya-gray-dark);
+    color: var(--finova-gray-dark);
     margin-bottom: 2rem;
     font-size: 1.5rem;
 }
@@ -2588,7 +2588,7 @@ a:hover {
     gap: 0.5rem;
     padding: 1rem 1.5rem;
     background: var(--white);
-    color: var(--voya-blue);
+    color: var(--finova-blue);
     text-decoration: none;
     border-radius: var(--border-radius);
     transition: var(--transition);
@@ -2599,6 +2599,6 @@ a:hover {
 .help-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    background: var(--voya-blue);
+    background: var(--finova-blue);
     color: var(--white);
 }

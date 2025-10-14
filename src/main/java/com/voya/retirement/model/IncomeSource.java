@@ -1,4 +1,4 @@
-package com.voya.retirement.model;
+package com.finova.retirement.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
@@ -29,7 +29,7 @@ public class IncomeSource {
     private BigDecimal projectedMonthlyIncome;
     
     @Column(name = "provider")
-    private String provider; // e.g., "Fidelity", "Voya"
+    private String provider; // e.g., "Fidelity", "Finova"
     
     @Column(name = "is_active")
     private boolean active = true;

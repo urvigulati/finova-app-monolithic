@@ -1,7 +1,7 @@
-package com.voya.retirement.service;
+package com.finova.retirement.service;
 
-import com.voya.retirement.model.User;
-import com.voya.retirement.repository.UserRepository;
+import com.finova.retirement.model.User;
+import com.finova.retirement.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

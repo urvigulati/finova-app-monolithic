@@ -1,4 +1,4 @@
-package com.voya.retirement.config;
+package com.finova.retirement.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

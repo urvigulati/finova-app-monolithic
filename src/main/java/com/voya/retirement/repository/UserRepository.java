@@ -1,6 +1,6 @@
-package com.voya.retirement.repository;
+package com.finova.retirement.repository;
 
-import com.voya.retirement.model.User;
+import com.finova.retirement.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.Optional;

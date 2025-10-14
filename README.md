@@ -52,7 +52,7 @@ A comprehensive Spring Boot application for retirement planning and financial ma
 
 ```bash
 git clone <repository-url>
-cd voya-retirement-app
+cd finova-retirement-app
 ```
 
 ### 2. Build the Application
@@ -91,8 +91,8 @@ The application comes with pre-configured demo users:
 ```
 src/
 ├── main/
-│   ├── java/com/voya/retirement/
-│   │   ├── VoyaRetirementApplication.java     # Main application class
+│   ├── java/com/finova/retirement/
+│   │   ├── FinovaRetirementApplication.java     # Main application class
 │   │   ├── config/
 │   │   │   ├── SecurityConfig.java            # Security configuration
 │   │   │   └── DataInitializer.java           # Sample data setup
@@ -151,7 +151,7 @@ By default, the application uses H2 in-memory database. For production, update `
 
 ```properties
 # Production Database Example (PostgreSQL)
-spring.datasource.url=jdbc:postgresql://localhost:5432/voyaretirement
+spring.datasource.url=jdbc:postgresql://localhost:5432/finovaretirement
 spring.datasource.username=your_username
 spring.datasource.password=your_password
 spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
@@ -292,7 +292,7 @@ server.port=8081
 **Database Issues**
 ```bash
 # Access H2 console at: http://localhost:8080/h2-console
-# JDBC URL: jdbc:h2:mem:voyaretirement
+# JDBC URL: jdbc:h2:mem:finovaretirement
 # Username: sa
 # Password: (leave empty)
 ```
@@ -306,7 +306,7 @@ server.port=8081
 
 **Live Reload**: The application supports Spring Boot DevTools for automatic restart during development.
 
-**Debugging**: Enable debug logging by setting `logging.level.com.voya.retirement=DEBUG`
+**Debugging**: Enable debug logging by setting `logging.level.com.finova.retirement=DEBUG`
 
 ## 📞 Support
 

@@ -1,8 +1,8 @@
-package com.voya.retirement.controller;
+package com.finova.retirement.controller;
 
-import com.voya.retirement.model.User;
-import com.voya.retirement.model.RetirementAccount;
-import com.voya.retirement.repository.UserRepository;
+import com.finova.retirement.model.User;
+import com.finova.retirement.model.RetirementAccount;
+import com.finova.retirement.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;

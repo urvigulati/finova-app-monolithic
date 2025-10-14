@@ -1,4 +1,4 @@
-package com.voya.retirement.model;
+package com.finova.retirement.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
