@@ -66,6 +66,7 @@
                 <div th:if="${message}" class="alert alert-success">
                     <i class="fas fa-check-circle"></i>
                     <span th:text="${message}"></span>
+                    <button type="button" class="alert-close" aria-label="Dismiss">&times;</button>
                 </div>
 
                 <!-- Login Button -->
@@ -106,5 +107,6 @@
         console.log('Username: demo, Password: password');
         console.log('Username: chris.smith, Password: password');
     </script>
+    <script th:src="@{/js/alerts.js}"></script>
 </body>
 </html>
