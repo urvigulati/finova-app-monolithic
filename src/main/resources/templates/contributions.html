@@ -132,9 +132,9 @@
         </div>
 
         <!-- Success Message -->
-        <div th:if="${param.updated}" class="alert alert-success">
+        <div th:if="${message}" class="alert alert-success">
             <i class="fas fa-check-circle"></i>
-            <span>Your contribution changes have been submitted successfully!</span>
+            <span th:text="${message}"></span>
         </div>
     </main>
 

@@ -188,9 +188,9 @@
         </div>
 
         <!-- Success Message -->
-        <div th:if="${param.calculated}" class="alert alert-success">
+        <div th:if="${message}" class="alert alert-success">
             <i class="fas fa-check-circle"></i>
-            <span>Social Security benefits calculated successfully!</span>
+            <span th:text="${message}"></span>
         </div>
     </div>
 </body>

@@ -170,9 +170,9 @@
         </form>
 
         <!-- Success Message -->
-        <div th:if="${param.updated}" class="alert alert-success">
+        <div th:if="${message}" class="alert alert-success">
             <i class="fas fa-check-circle"></i>
-            <span>Your profile has been updated successfully!</span>
+            <span th:text="${message}"></span>
         </div>
 
         <!-- Profile Information Cards -->

@@ -12,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -77,10 +78,10 @@ public class PlanningToolsController {
                                     @RequestParam("rothPercentage") BigDecimal rothPercentage,
                                     @RequestParam("effectiveDate") String effectiveDate,
                                     Authentication authentication,
-                                    Model model) {
+                                    RedirectAttributes redirectAttributes) {
         // In a real application, you would save these to the database
-        model.addAttribute("message", "Contributions updated successfully!");
-        return "redirect:/contributions?updated=true";
+        redirectAttributes.addFlashAttribute("message", "Contributions updated successfully!");
+        return "redirect:/contributions";
     }
 
     /**
@@ -142,10 +143,10 @@ public class PlanningToolsController {
                                          @RequestParam("expectedInflationRate") BigDecimal expectedInflationRate,
                                          @RequestParam("expectedInvestmentReturn") BigDecimal expectedInvestmentReturn,
                                          Authentication authentication,
-                                         Model model) {
+                                         RedirectAttributes redirectAttributes) {
         // In a real application, you would perform complex retirement calculations here
-        model.addAttribute("message", "Retirement plan calculated successfully!");
-        return "redirect:/retirement-planner?calculated=true";
+        redirectAttributes.addFlashAttribute("message", "Retirement plan calculated successfully!");
+        return "redirect:/retirement-planner";
     }
 
     /**
@@ -181,10 +182,10 @@ public class PlanningToolsController {
                                                   @RequestParam("yearsOfWorkHistory") int yearsOfWorkHistory,
                                                   @RequestParam("claimAge") String claimAge,
                                                   Authentication authentication,
-                                                  Model model) {
+                                                  RedirectAttributes redirectAttributes) {
         // In a real application, you would calculate SS benefits based on earnings history
-        model.addAttribute("message", "Social Security benefits calculated successfully!");
-        return "redirect:/social-security?calculated=true";
+        redirectAttributes.addFlashAttribute("message", "Social Security benefits calculated successfully!");
+        return "redirect:/social-security";
     }
 
     /**
@@ -294,7 +295,7 @@ public class PlanningToolsController {
                                @RequestParam("yearsWithEmployer") int yearsWithEmployer,
                                @RequestParam("maritalStatus") String maritalStatus,
                                Authentication authentication,
-                               Model model) {
+                               RedirectAttributes redirectAttributes) {
         // In a real application, you would save these updates to the database
         String username = authentication.getName();
         User user = userRepository.findByUsername(username)
@@ -304,8 +305,8 @@ public class PlanningToolsController {
         user.setEmail(email);
         userRepository.save(user);
         
-        model.addAttribute("message", "Profile updated successfully!");
-        return "redirect:/profile?updated=true";
+        redirectAttributes.addFlashAttribute("message", "Profile updated successfully!");
+        return "redirect:/profile";
     }
 
     /**
